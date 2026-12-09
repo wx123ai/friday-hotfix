@@ -20,8 +20,9 @@ cmp /tmp/out-friday-hotfix-1/entry.txt /tmp/out-friday-hotfix-2/entry.txt
 `cmp` stays quiet: the two outputs are byte-identical. `main.py`
 writes a fixed string only — no clock, no random numbers, no
 downloads — so the same source always yields the same text. After
-writing, `main.py` reads the file back and compares it with the
-entry, failing loudly if the bytes on disk differ.
+writing, `main.py` reads the file back as bytes and compares
+them with the entry encoded as UTF-8, failing loudly if the
+bytes on disk differ.
 
 ## Gate
 

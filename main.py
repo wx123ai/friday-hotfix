@@ -18,9 +18,10 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     target = out_dir / "entry.txt"
     target.write_text(ENTRY, encoding="utf-8")
-    # Read back and verify: what landed on disk must be byte-identical
-    # to the entry, so a partial or corrupted write fails loudly.
-    if target.read_text(encoding="utf-8") != ENTRY:
+    # Read back and verify at byte level: what landed on disk must be
+    # byte-identical to the entry, so a partial or corrupted write
+    # fails loudly instead of silently shipping a wrong line.
+    if target.read_bytes() != ENTRY.encode("utf-8"):
         raise SystemExit("entry.txt on disk does not match the entry")
     print(ENTRY)
 
